@@ -1,0 +1,17 @@
+--Firewall & IPTables Notes
+
+* A "firewall" controls incoming and outgoing network traffic based on defined rules.
+* "IPTables" is a Linux firewall tool used to allow, deny, or filter network traffic.
+* `INPUT` controls incoming traffic.
+* `OUTPUT` controls outgoing traffic.
+* `FORWARD` controls traffic passing through the system.
+
+-- Work Done
+
+* Checked the existing IPTables rules using `iptables -L -n -v` and `iptables -S`.
+* Found that the default policies were set to **ACCEPT** and there were initially no custom rules.
+* Added a rule to block **TCP port 8080** using:
+  `sudo iptables -A INPUT -p tcp --dport 8080 -j DROP`
+* Verified the rule using `sudo iptables -L INPUT -n -v`.
+* The output showed **DROP** for TCP port **8080**, confirming that the rule was successfully added.
+* At the time of checking, the rule had **0 packets and 0 bytes**, meaning no traffic had matched the rule yet.
