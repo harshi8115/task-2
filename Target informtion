@@ -1,0 +1,211 @@
+1. Target Information
+
+| Item             | Details                       |
+| ---------------- | ----------------------------- |
+| Target IP        | `192.168.56.103`              |
+| Scan Type        | TCP SYN Scan                  |
+| Nmap Version     | 7.99                          |
+| Host Status      | Up                            |
+| Latency          | 0.0087 seconds                |
+| Open TCP Ports   | 23                            |
+| Closed TCP Ports | 977                           |
+| MAC Address      | `08:00:27:11:B2:7F`           |
+| Vendor           | Oracle VirtualBox virtual NIC |
+2. Command Used
+
+nmap -sS 192.168.56.103
+
+Purpose:
+The `-sS` option performs a **TCP SYN scan** to identify open TCP ports on the target.
+
+3. Scan Results
+
+| Port | State | Service          |
+| ---: | ----- | ---------------- |
+|   21 | Open  | FTP              |
+|   22 | Open  | SSH              |
+|   23 | Open  | Telnet           |
+|   25 | Open  | SMTP             |
+|   53 | Open  | Domain/DNS       |
+|   80 | Open  | HTTP             |
+|  111 | Open  | RPCBind          |
+|  139 | Open  | NetBIOS-SSN      |
+|  445 | Open  | Microsoft-DS/SMB |
+|  512 | Open  | Exec             |
+|  513 | Open  | Login            |
+|  514 | Open  | Shell            |
+| 1099 | Open  | RMI Registry     |
+| 1524 | Open  | Ingreslock       |
+| 2049 | Open  | NFS              |
+| 2121 | Open  | CCProxy-FTP      |
+| 3306 | Open  | MySQL            |
+| 5432 | Open  | PostgreSQL       |
+| 5900 | Open  | VNC              |
+| 6000 | Open  | X11              |
+| 6667 | Open  | IRC              |
+| 8009 | Open  | AJP13            |
+| 8180 | Open  | Unknown          |
+
+4. Observation
+
+The scan identified "23 open TCP ports" on `192.168.56.103`. These ports correspond to a variety of network services, including FTP, SSH, Telnet, HTTP, SMB, MySQL, PostgreSQL, VNC, NFS, and others.
+
+Nmap also reported "977 closed TCP portsand" confirmed that the target host was reachable.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. Target Information
+
+| Item              | Details                       |
+| ----------------- | ----------------------------- |
+| Target IP         | `192.168.56.103`              |
+| Scan Type         | UDP Scan                      |
+| Nmap Version      | 7.99                          |
+| Host Status       | Up                            |
+| Latency           | 0.0079 seconds                |
+| UDP Ports Scanned | 6                             |
+| MAC Address       | `08:00:27:11:B2:7F`           |
+| Vendor            | Oracle VirtualBox virtual NIC |
+
+2. Command Used
+nmap -sU -p 53,67,68,69,123,161 192.168.56.103
+Purpose:
+The `-sU` option performs a **UDP scan** to identify the state of UDP ports on the target. The `-p` option specifies the ports to scan.
+
+3. Scan Results
+
+| Port | State         | Service     |
+| ---: | ------------- | ----------- |
+|   53 | Open          | Domain/DNS  |
+|   67 | Closed        | DHCP        |
+|   68 | Open|Filtered | DHCP Client |
+|   69 | Open|Filtered | TFTP        |
+|  123 | Closed        | NTP         |
+|  161 | Closed        | SNMP        |
+
+4. Observation
+
+The scan identified 1 open UDP port,3 closed UDP ports, and 2 open|filtered UDP ports on `192.168.56.103`.
+
+The target host was reachable with a latency of 0.0079 seconds.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. Target Information
+
+| Item               | Details                       |
+| ------------------ | ----------------------------- |
+| Target IP          | `192.168.56.103`              |
+| Scan Type          | Service Version Detection     |
+| Nmap Version       | 7.99                          |
+| Host Status        | Up                            |
+| Latency            | 0.0037 seconds                |
+| Closed TCP Ports   | 977                           |
+| MAC Address        | `08:00:27:11:B2:7F`           |
+| Vendor             | Oracle VirtualBox virtual NIC |
+| Detected OS Family | Unix, Linux                   |
+| Hostname           | `metasploitable.localdomain`  |
+
+2. Command Used
+
+nmap -sV 192.168.56.103
+
+Purpose:
+The `-sV` option performs **service and version detection** to identify the services running on open ports and determine their software versions where possible.
+
+### 3. Scan Results
+
+| Port | State | Service     | Version                             |
+| ---: | ----- | ----------- | ----------------------------------- |
+|   21 | Open  | FTP         | vsftpd 2.3.4                        |
+|   22 | Open  | SSH         | OpenSSH 4.7p1 Debian 8ubuntu1       |
+|   23 | Open  | Telnet      | Linux telnetd                       |
+|   25 | Open  | SMTP        | Postfix smtpd                       |
+|   53 | Open  | DNS         | ISC BIND 9.4.2                      |
+|   80 | Open  | HTTP        | Apache httpd 2.2.8 (Ubuntu)         |
+|  111 | Open  | RPCBind     | 2                                   |
+|  139 | Open  | NetBIOS/SMB | Samba 3.X–4.X                       |
+|  445 | Open  | NetBIOS/SMB | Samba 3.X–4.X                       |
+|  512 | Open  | Exec        | Netkit-rsh rexecd                   |
+|  513 | Open  | Login       | —                                   |
+|  514 | Open  | Shell       | Netkit rshd                         |
+| 1099 | Open  | Java RMI    | GNU Classpath grmiregistry          |
+| 1524 | Open  | Bindshell   | Metasploitable root shell           |
+| 2049 | Open  | NFS         | 2–4                                 |
+| 2121 | Open  | FTP         | ProFTPD 1.3.1                       |
+| 3306 | Open  | MySQL       | 5.0.51a-3ubuntu5                    |
+| 5432 | Open  | PostgreSQL  | 8.3.0–8.3.7                         |
+| 5900 | Open  | VNC         | Protocol 3.3                        |
+| 6000 | Open  | X11         | Access denied                       |
+| 6667 | Open  | IRC         | UnrealIRCd                          |
+| 8009 | Open  | AJP13       | Apache Jserv Protocol v1.3          |
+| 8180 | Open  | HTTP        | Apache Tomcat/Coyote JSP engine 1.1 |
+
+4. Observation
+
+The scan identified **23 open TCP ports** and successfully detected the services and versions running on them.
+
+The target exposes a wide range of services, including "FTP, SSH, Telnet, HTTP, SMB, MySQL, PostgreSQL, VNC, NFS, IRC, and Apache Tomcat".
+
+Nmap identified the operating-system family as **Unix/Linux** and detected the hostname `metasploitable.localdomain`.
+
+The scan completed in **15.35 seconds**.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. Target Information
+
+| Item             | Details                         |
+| ---------------- | ------------------------------- |
+| Target IP        | `192.168.56.103`                |
+| Scan Type        | OS Detection                    |
+| Nmap Version     | 7.99                            |
+| Host Status      | Up                              |
+| Latency          | 0.010 seconds                   |
+| Closed TCP Ports | 977                             |
+| MAC Address      | `08:00:27:11:B2:7F`             |
+| Vendor           | Oracle VirtualBox virtual NIC   |
+| Device Type      | General purpose                 |
+| Detected OS      | Linux 2.6.X                     |
+| OS Details       | Linux 2.6.9 – 2.6.33            |
+| OS CPE           | `cpe:/o:linux:linux_kernel:2.6` |
+| Network Distance | 1 hop                           |
+
+2. Command Used
+
+nmap -O 192.168.56.103
+
+
+Purpose:
+The `-O` option performs **operating system detection** by analyzing the target's network responses and comparing them with known OS fingerprints.
+
+ 3. Scan Results
+
+| Port | State | Service      |
+| ---: | ----- | ------------ |
+|   21 | Open  | FTP          |
+|   22 | Open  | SSH          |
+|   23 | Open  | Telnet       |
+|   25 | Open  | SMTP         |
+|   53 | Open  | Domain       |
+|   80 | Open  | HTTP         |
+|  111 | Open  | RPCBind      |
+|  139 | Open  | NetBIOS-SSN  |
+|  445 | Open  | Microsoft-DS |
+|  512 | Open  | Exec         |
+|  513 | Open  | Login        |
+|  514 | Open  | Shell        |
+| 1099 | Open  | RMI Registry |
+| 1524 | Open  | Ingreslock   |
+| 2049 | Open  | NFS          |
+| 2121 | Open  | CCProxy-FTP  |
+| 3306 | Open  | MySQL        |
+| 5432 | Open  | PostgreSQL   |
+| 5900 | Open  | VNC          |
+| 6000 | Open  | X11          |
+| 6667 | Open  | IRC          |
+| 8009 | Open  | AJP13        |
+| 8180 | Open  | Unknown      |
+
+4. Observation
+
+The OS detection scan identified the target as a "general-purpose Linux system" running a "Linux 2.6.X kernel", with OS details "2.6.9–2.6.33".
+
+The target was found to be "1 network hop away", with a latency of "0.010 seconds". The scan also confirmed the same 23 open TCP ports observed in the previous scans.
+
+The scan completed in **4.37 seconds**.
