@@ -1,0 +1,33 @@
+Packet Analysis with Wireshark
+Step 1: Capturing HTTP, FTP and DNS Traffic
+
+I selected my network interface and started capturing packets.
+
+Then, in the Kali terminal, I generated HTTP traffic.
+
+After this, HTTP packets appeared in Wireshark. I used the Wireshark filter:
+
+and observed HTTP packets in the capture.
+
+I generated DNS traffic and observed the DNS query and response packets.
+
+I started the FTP service.
+
+Then I started Wireshark capture on the **Loopback (`lo`) interface** because I was connecting to the local FTP server.
+
+I connected to the FTP server using: ftp 127.0.0.1
+
+Step 2: FTP Credential Analysis
+
+After capturing the FTP traffic, I filtered it.
+
+In the packet information, I found FTP login requests such as:
+
+
+USER kali
+PASS ...
+
+
+The `USER` request showed the username being sent to the FTP server, and the `PASS` request showed that the password was being transmitted through the FTP control connection.
+
+This demonstrated that **normal FTP does not encrypt login credentials**, which makes it insecure for transmitting sensitive information.
