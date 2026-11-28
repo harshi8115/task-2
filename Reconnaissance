@@ -1,0 +1,144 @@
+## 1. What is Reconnaissance?
+
+**Reconnaissance** is the process of **collecting information about a target** before performing a security assessment.
+
+It is generally divided into:
+
+1. **Passive Reconnaissance**
+2. **Active Reconnaissance**
+
+---
+
+# 2. Passive Reconnaissance
+
+**Definition:**
+Passive reconnaissance means collecting information **without directly interacting with the target's systems**. It mainly uses publicly available information (OSINT).
+
+### Tools / Techniques
+
+#### 1. WHOIS
+
+Finds information about a **domain name**, such as its registrar and registration details.
+
+**Related to:** Domain information / OSINT
+
+#### 2. nslookup
+
+Looks up **DNS information**, such as the IP address associated with a domain.
+
+**Related to:** DNS / Networking
+
+#### 3. Google Dorking
+
+Uses **advanced search operators** to find publicly indexed information that may be difficult to find with a normal search.
+
+Common operators:
+
+| Operator      | Easy meaning                                                        |
+| ------------- | ------------------------------------------------------------------- |
+| `inurl:`      | Finds a word in the URL                                             |
+| `intitle:`    | Finds a word in the page title                                      |
+| `allintitle:` | Finds all specified words in the title                              |
+| `site:`       | Searches within a particular website/domain                         |
+| `filetype:`   | Searches for a particular file type                                 |
+| `intext:`     | Finds a word/phrase in page text                                    |
+| `link:`       | Historically used to find pages linking to a URL; largely obsolete  |
+| `define:`     | Finds a definition                                                  |
+| `info:`       | Older operator for information about a webpage; largely deprecated  |
+| `related:`    | Historically used to find similar websites; availability is limited |
+| `index of`    | A search phrase that can find publicly exposed directory listings   |
+
+**Important:** Publicly visible information should not be misused or used to bypass access controls.
+
+#### 4. Shodan
+
+A specialized search engine that indexes information about **internet-connected devices and services**.
+
+It can provide information such as:
+
+* IP addresses
+* Open ports
+* Services
+* Software/version information
+* General location information
+
+**Related to:** Internet infrastructure / OSINT
+
+---
+
+# 3. Active Reconnaissance
+
+**Definition:**
+Active reconnaissance means **directly interacting with a target system** to collect information.
+
+### Techniques
+
+#### 1. Ping Sweep
+
+Checks a range of IP addresses to identify **which hosts are responding/reachable**.
+
+**Simple meaning:**
+
+> “Which devices are alive?”
+
+**Related to:** ICMP / Network discovery
+
+#### 2. Banner Grabbing
+
+Connects to a network service and collects the information it presents, such as the **service and sometimes its software/version**.
+
+**Simple meaning:**
+
+> “What service/software is running?”
+
+**Related to:** Ports / Services / Enumeration
+
+#### 3. Nmap
+
+A network scanning tool used to discover information such as:
+
+* Live hosts
+* Open ports
+* Running services
+* Service versions
+
+**Related to:** Network scanning / Enumeration
+
+#### 4. Netcat
+
+A networking utility that can create connections and communicate with network services.
+
+**Related to:** Network connections / Service testing
+
+#### 5. Telnet
+
+A network protocol/tool that can establish a connection to a remote service.
+
+**Important:** Because it involves directly connecting to a service, using Telnet for reconnaissance is generally **active**, not passive.
+
+---
+
+# 4. Passive vs Active
+
+| Passive Reconnaissance                            | Active Reconnaissance                 |
+| ------------------------------------------------- | ------------------------------------- |
+| Does not directly interact with the target system | Directly interacts with the target    |
+| Uses publicly available information               | Sends requests/packets or connections |
+| Lower chance of being noticed by the target       | More likely to be logged/detected     |
+| WHOIS                                             | Ping Sweep                            |
+| nslookup*                                         | Banner Grabbing                       |
+| Google Dorking                                    | Nmap                                  |
+| Shodan                                            | Netcat                                |
+| OSINT                                             | Telnet                                |
+
+* **nslookup can be context-dependent:** looking up public DNS information is commonly treated as passive information gathering, while DNS querying as part of a direct assessment can be considered active interaction.
+
+### Easy way to remember
+
+**Passive = “Look and collect.” 👀**
+**Active = “Interact and collect.” 📡**
+
+**Reconnaissance →**
+
+* **Passive:** WHOIS, nslookup, Google Dorking, Shodan
+* **Active:** Ping Sweep, Banner Grabbing, Nmap, Netcat, Telnet
