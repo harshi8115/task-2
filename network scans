@@ -1,0 +1,59 @@
+1. Nmap TCP & UDP Scans
+
+"TCP SYN scan — `-sS`"
+
+  * Sends TCP SYN packets to discover open ports.
+  * Often called a **half-open scan** because it doesn't complete the full TCP connection.
+  * Example:
+    nmap -sS 192.168.1.10
+    
+"UDP scan — `-sU`"
+
+  * Scans **UDP ports** to determine whether they are open, closed, or filtered.
+  * UDP scanning is generally slower than TCP scanning.
+  * Example:
+    nmap -sU 192.168.1.10
+    
+"TCP SYN + UDP together"
+  nmap -sS -sU 192.168.1.10
+
+2. Nmap Service Version Detection (`-sV`)
+
+Definition
+`-sV` is used to **detect the service and its version** running on open ports.
+
+ How it works
+
+1. Nmap first identifies open ports.
+2. It sends probes to the open ports.
+3. It examines the responses from the services.
+4. It attempts to identify the **service name and version**.
+
+Example:
+nmap -sV 192.168.1.10
+
+ - Service/version detection helps determine **what software is running on a port**, which is useful for security assessment and identifying potentially outdated software.
+ - Basic syntax
+nmap -sV <IP>
+nmap -sV -p 22,80,443 <IP>
+nmap -sS -sV <IP>
+
+3.Nmap OS Detection (`-O`)
+ Definition
+
+`-O` is used to **detect the operating system (OS)** of a target machine.
+
+ -How it works
+
+1. Nmap sends specially crafted probes to the target.
+2. It analyzes the responses.
+3. It compares the results with known **OS fingerprints**.
+4. It estimates the operating system and sometimes its version.
+
+ - Example:
+nmap -O 192.168.1.10
+
+* Operating system family
+* Possible OS version
+* Device type in some cases
+* OS fingerprint
